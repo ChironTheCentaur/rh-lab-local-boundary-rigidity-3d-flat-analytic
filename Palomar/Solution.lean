@@ -272,7 +272,9 @@ theorem local_boundary_rigidity_real_analytic_consistency_witness :
   · intro a ha w hw
     rw [hct]
     change ⟪MathlibExt.Analysis.ODE.BncGeodesicField.dNor
-      (MathlibExt.Analysis.Scattering.BncChartMetric3D.chartTan hG' one_pos wg) a 0 w, w⟫ < 0
+      (MathlibExt.Analysis.Scattering.BncChartMetric3D.chartTan
+        MathlibExt.Analysis.Scattering.BncRigidityWitness3D.isCometric_wG one_pos
+        MathlibExt.Analysis.Scattering.BncRigidityWitness3D.wg) a 0 w, w⟫ < 0
     rw [MathlibExt.Analysis.Scattering.BncDistanceTransport3D.dNor_eq_of_agree
       MathlibExt.Analysis.Scattering.BncRigidityWitness3D.chartTan_wg_box ha]
     exact MathlibExt.Analysis.Scattering.BncRigidityWitness3D.wH_convex a w hw
