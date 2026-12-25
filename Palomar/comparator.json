@@ -13,7 +13,6 @@
     "LocalBoundaryRigidity3DChallenge.V2",
     "LocalBoundaryRigidity3DChallenge.Phase",
     "LocalBoundaryRigidity3DChallenge.AnisoMatR",
-    "LocalBoundaryRigidity3DChallenge.IsCometric",
     "LocalBoundaryRigidity3DChallenge.openCube",
     "LocalBoundaryRigidity3DChallenge.clmToMat",
     "LocalBoundaryRigidity3DChallenge.clmMetric",
