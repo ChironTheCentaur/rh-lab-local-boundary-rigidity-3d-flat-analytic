@@ -1,0 +1,12 @@
+/-
+Copyright 2026 Skyler Niedzielski.
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+-/
+module
+
+public import Palomar.Solution
+
+#print axioms LocalBoundaryRigidity3DChallenge.local_boundary_rigidity_flat_cube_final
+#print axioms LocalBoundaryRigidity3DChallenge.local_boundary_rigidity_flat_cube_final_nonvacuous
+#print axioms LocalBoundaryRigidity3DChallenge.local_boundary_rigidity_real_analytic_3d
+#print axioms LocalBoundaryRigidity3DChallenge.local_boundary_rigidity_real_analytic_consistency_witness

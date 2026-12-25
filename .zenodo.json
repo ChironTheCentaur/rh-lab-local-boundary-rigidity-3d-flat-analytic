@@ -1,0 +1,19 @@
+{
+  "title": "Unconditional 3D Local Boundary Rigidity (Flat Cube and Real-Analytic Strictly Convex Boundary) in Lean 4",
+  "creators": [
+    {
+      "name": "Niedzielski, Skyler"
+    }
+  ],
+  "license": "Apache-2.0",
+  "upload_type": "software",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "boundary rigidity",
+    "Burago-Ivanov",
+    "Stefanov-Uhlmann-Vasy",
+    "Riemannian geometry",
+    "inverse problems"
+  ]
+}

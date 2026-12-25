@@ -1,0 +1,101 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Unconditional 3D Local Boundary Rigidity (Flat Cube and Real-Analytic Strictly Convex Boundary)
+  description: 'Standalone Lean 4 (v4.36.0) + Mathlib formalization uniting two unconditional 3D local Riemannian boundary rigidity theorems with zero auxiliary named hypotheses: (1) local boundary rigidity of the flat 3D cube Q_L = (-L/2, L/2)^3 (adapting Burago-Ivanov 2010 to the cube setting): any smooth symmetric metric g = G^(-1) agreeing with the Euclidean metric outside closedBall 0 r (0 < r < rho < L/2, 6L <= R) with ||D^k(G - I)|| <= delta for all k <= 18 and equal C^1-curve boundary distances on dQ_L to the flat metric is the pullback of the Euclidean metric by a smooth diffeomorphism fixing R^3 \ closedBall 0 r, accompanied by a non-trivial shear witness (g != 1) discharged directly into the theorem; and (2) local boundary rigidity for real-analytic 3D metrics near a strictly convex boundary point (Lassas-Sharafutdinov-Uhlmann 2003 / Stefanov-Uhlmann-Vasy 2021 Theorem 1.1(i)): equal local C^1-curve boundary distances near a strictly convex boundary point (with strict convexity of g near y and of gh at y, without any separate chord-minimizing assumption) and real-analyticity of both boundary-normal tangential blocks force the boundary-normal pullbacks to agree on a neighborhood of (y, 0), accompanied by a concrete real-analytic consistency witness.'
+  authors:
+  - Skyler Niedzielski
+  license: Apache-2.0
+  responsible_maintainers:
+  - Skyler Niedzielski
+classification:
+  arxiv:
+  - math.DG
+  - math.AP
+  msc2020:
+  - 53C24
+  - 53C22
+  - 35R30
+sources:
+- title: Boundary rigidity and filling volume minimality of metrics close to a flat one
+  authors:
+  - Dmitri Burago
+  - Sergei Ivanov
+  type: paper
+  location: Annals of Mathematics (2) 171 (2010), no. 2, 1183-1211; doi:10.4007/annals.2010.171.1183
+  relationship: adapts
+  author_endorsement: n/a
+  note: Adapts local boundary rigidity near the Euclidean metric to 3D cubes Q_L for smooth perturbations supported in closedBall 0 r with C^18 smallness of G - I and equal C^1-curve boundary distances on dQ_L, yielding a smooth diffeomorphism fixing R^3 \ closedBall 0 r without auxiliary named hypotheses (Burago-Ivanov proved the smooth-boundary case with stronger C^2 closeness).
+- title: Semiglobal boundary rigidity for Riemannian metrics
+  authors:
+  - Matti Lassas
+  - Vladimir Sharafutdinov
+  - Gunther Uhlmann
+  type: paper
+  location: Mathematische Annalen 325 (2003), no. 4, 767-793; doi:10.1007/s00208-002-0407-4
+  relationship: adapts
+  author_endorsement: n/a
+  note: Adapts the real-analytic boundary-jet determination strategy in boundary normal coordinates near a strictly convex boundary point, establishing equality of boundary-normal metric pullbacks near (y, 0) from local boundary distance equality and real-analyticity.
+- title: Local and global boundary rigidity and the geodesic X-ray transform in the normal gauge
+  authors:
+  - Plamen Stefanov
+  - Gunther Uhlmann
+  - Andras Vasy
+  type: paper
+  location: Annals of Mathematics 194 (2021), no. 1, 1-95; doi:10.4007/annals.2021.194.1.1
+  relationship: adapts
+  author_endorsement: n/a
+  note: Formalizes local boundary rigidity near a strictly convex boundary point in the real-analytic class (Theorem 1.1(i) setting), deriving local chord minimization from strict convexity for both metrics and discharging every hypothesis on a concrete real-analytic boundary-normal metric witness.
+completeness:
+  scope: complete
+  note: All 4 comparator theorems in Palomar/Solution.lean compile with zero sorry, zero native_decide, and strictly standard Lean axioms (propext, Classical.choice, Quot.sound).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude Opus
+    - Gemini
+    framework: Antigravity agentic Lean 4 workflow
+    tool_setup: Human-directed AI proof-engineering workflow using Lean 4.36.0 and Mathlib v4.36.0.
+    cost:
+      wall_time: not tracked
+      spend_usd: subscription-based
+      hardware: cloud Linux VM
+    prompting_notes: Formalized near-flat cube simplicity, semigeodesic gauge C^18 smallness, quadratic ray bounds, unconditional flat-cube local boundary rigidity with shear witness, and boundary-normal short-chord minimization with real-analytic jet determination and consistency witness.
+  spend_usd: subscription-based
+  notes: Directed and maintained by Skyler Niedzielski using AI coding agents.
+fidelity:
+  divergences: 'None between Palomar.Challenge and Palomar.Solution. Relative to the cited journal theorems: (1) local_boundary_rigidity_flat_cube_final is formulated on the 3D cube Q_L for smooth metrics coinciding with the Euclidean metric outside closedBall 0 r under C^18 smallness of G - id (rather than smooth-boundary C^2 closeness); (2) local_boundary_rigidity_real_analytic_3d assumes strict convexity of g near y and of gh at y (as in Stefanov-Uhlmann-Vasy Theorem 1.1) and real-analyticity of both boundary-normal tangential blocks; and (3) local_boundary_rigidity_real_analytic_consistency_witness applies to a single explicit metric wg to verify consistency of all hypotheses, while local_boundary_rigidity_flat_cube_final_nonvacuous produces a genuinely non-Euclidean metric (g != 1).'
+review:
+  status: self-assessed
+  reviewers:
+  - Skyler Niedzielski
+  notes: Verified from scratch under Lean 4.36.0 / Mathlib v4.36.0 with zero sorry and strictly standard axioms.
+alignment:
+  namespace: LocalBoundaryRigidity3DChallenge
+  statements:
+  - source: Unconditional local boundary rigidity of the flat 3D cube (Burago-Ivanov 2010 cube setting)
+    lean: LocalBoundaryRigidity3DChallenge.local_boundary_rigidity_flat_cube_final
+    module: Palomar.Solution
+    status: proved
+    note: Bridges to LocalBoundaryRigidityFlatFinal3D.local_boundary_rigidity_flat_cube_final.
+  - source: Non-trivial shear witness for flat-cube local boundary rigidity
+    lean: LocalBoundaryRigidity3DChallenge.local_boundary_rigidity_flat_cube_final_nonvacuous
+    module: Palomar.Solution
+    status: proved
+    note: Bridges to FlatCubeRigidityWitness3D.local_boundary_rigidity_flat_cube_final_nonvacuous.
+  - source: Unconditional local boundary rigidity for real-analytic 3D metrics near a strictly convex boundary point (LSU 2003 / SUV 2021)
+    lean: LocalBoundaryRigidity3DChallenge.local_boundary_rigidity_real_analytic_3d
+    module: Palomar.Solution
+    status: proved
+    note: Bridges to BncDistanceTransport3D.pb_eq_near_of_analytic_of_riemDist_eq' (in BncChartChords3D.lean).
+  - source: Real-analytic local boundary rigidity consistency witness
+    lean: LocalBoundaryRigidity3DChallenge.local_boundary_rigidity_real_analytic_consistency_witness
+    module: Palomar.Solution
+    status: proved
+    note: Verifies every hypothesis of local_boundary_rigidity_real_analytic_3d on wg = dx_0^2 + (2 - x_0/(1+x_0^2))(dx_1^2 + dx_2^2).
+acknowledgements: Built on Lean 4 (v4.36.0) and Mathlib (v4.36.0); includes upstream Apache-2.0 helper modules from facebookresearch/atlas-lean (see NOTICE and LICENSE.atlas).
+related_formalizations: []
